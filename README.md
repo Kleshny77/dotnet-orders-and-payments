@@ -177,6 +177,9 @@ src/
 ---
 
 ## Запуск
+
+Compose публикует порты только на локальном компьютере. Значения PostgreSQL в примере предназначены для учебного запуска.
+
 ```sh
 git clone https://github.com/Kleshny77/dotnet-orders-and-payments.git
 cd dotnet-orders-and-payments

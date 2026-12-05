@@ -5,6 +5,7 @@ using payments_service.Data;
 using payments_service.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Logging.Abstractions;
 using System.Threading.Tasks;
 
 public class UnitTest1
@@ -19,14 +20,15 @@ public class UnitTest1
     public async Task CreateAccount_ReturnsAccount()
     {
         var options = new DbContextOptionsBuilder<PaymentsDbContext>()
-            .UseInMemoryDatabase(databaseName: "TestDb")
+            .UseInMemoryDatabase(databaseName: Guid.NewGuid().ToString())
             .Options;
         using var db = new PaymentsDbContext(options);
-        var controller = new AccountsController(db);
-        var result = await controller.CreateAccount("user1");
+        var userId = Guid.NewGuid();
+        var controller = new AccountsController(db, NullLogger<AccountsController>.Instance);
+        var result = await controller.CreateAccount(new CreateAccountRequest { UserId = userId.ToString() });
         var okResult = Assert.IsType<OkObjectResult>(result);
         var acc = Assert.IsType<Account>(okResult.Value);
-        Assert.Equal("user1", acc.UserId);
+        Assert.Equal(userId, acc.UserId);
         Assert.Equal(0, acc.Balance);
     }
 }

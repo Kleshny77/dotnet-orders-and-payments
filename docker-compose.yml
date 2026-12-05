@@ -6,7 +6,7 @@ services:
       ZOOKEEPER_CLIENT_PORT: 2181
       ZOOKEEPER_TICK_TIME: 2000
     ports:
-      - '2181:2181'
+      - '127.0.0.1:2181:2181'
     networks:
       - backend
 
@@ -15,8 +15,8 @@ services:
     depends_on:
       - zookeeper
     ports:
-      - '9092:9092'
-      - '29092:29092'
+      - '127.0.0.1:9092:9092'
+      - '127.0.0.1:29092:29092'
     environment:
       KAFKA_BROKER_ID: 1
       KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
@@ -35,7 +35,7 @@ services:
       POSTGRES_USER: ordersuser
       POSTGRES_PASSWORD: orderspass
     ports:
-      - '5433:5432'
+      - '127.0.0.1:5433:5432'
     networks:
       - backend
     healthcheck:
@@ -51,7 +51,7 @@ services:
       POSTGRES_USER: paymentsuser
       POSTGRES_PASSWORD: paymentspass
     ports:
-      - '5434:5432'
+      - '127.0.0.1:5434:5432'
     networks:
       - backend
     healthcheck:
@@ -68,7 +68,7 @@ services:
     environment:
       ASPNETCORE_URLS: http://+:80
     ports:
-      - '8080:80'
+      - '127.0.0.1:8080:80'
     networks:
       - backend
 
@@ -86,7 +86,7 @@ services:
       ConnectionStrings__OrdersDb: Host=postgres-orders;Database=ordersdb;Username=ordersuser;Password=orderspass
       KAFKA_BOOTSTRAP_SERVERS: kafka:9092
     ports:
-      - '5101:80'
+      - '127.0.0.1:5101:80'
     networks:
       - backend
 
@@ -104,7 +104,7 @@ services:
       ConnectionStrings__PaymentsDb: Host=postgres-payments;Database=paymentsdb;Username=paymentsuser;Password=paymentspass
       KAFKA_BOOTSTRAP_SERVERS: kafka:9092
     ports:
-      - '5102:80'
+      - '127.0.0.1:5102:80'
     networks:
       - backend
 
@@ -113,7 +113,7 @@ services:
     depends_on:
       - api-gateway
     ports:
-      - '8081:80'
+      - '127.0.0.1:8081:80'
     networks:
       - backend
 
