@@ -1,7 +1,7 @@
-# Архитектура сервиса оплаты заказов
+# Заказы и оплата
 
 ## Общий обзор
-Система состоит из двух микросервисов и собственного API Gateway. Коммуникация между сервисами — через Kafka (асинхронно, Confluent.Kafka). Внешние клиенты взаимодействуют с системой через REST-интерфейс API Gateway. Для push-уведомлений используется SignalR. (+ я попытался привязать фронтенд, но вышло плохо...)
+Учебная система на ASP.NET Core. Сервис заказов отправляет запрос на оплату через Kafka, платёжный сервис списывает средства и возвращает результат. REST API доступен через шлюз, а уведомления о статусе идут через SignalR. В репозитории есть черновой React-интерфейс и [коллекция Postman](postman/KPO_KR3_API_Collection.json).
 
 ---
 
@@ -176,9 +176,9 @@ src/
 
 ## Запуск
 ```sh
-git clone ...
-cd <project>
-docker-compose up --build -d
+git clone https://github.com/Kleshny77/dotnet-orders-and-payments.git
+cd dotnet-orders-and-payments
+docker compose up --build -d
 ```
 - Фронтенд: [http://localhost:8081](http://localhost:8081)
 - Swagger: [http://localhost:8080/swagger](http://localhost:8080/swagger)
@@ -187,7 +187,6 @@ docker-compose up --build -d
 
 ## Тесты
 ```sh
-docker-compose exec order-service dotnet test
-# или
-cd src/orders-service && dotnet test
+dotnet test src/order-service/OrderService.Tests/OrderService.Tests.csproj
+dotnet test src/payments-service/PaymentsService.Tests/PaymentsService.Tests.csproj
 ```
