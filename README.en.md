@@ -197,6 +197,9 @@ src/
 
 ## Run
 
+Compose publishes ports on loopback. The PostgreSQL settings are for local coursework.
+
+
 ```sh
 git clone https://github.com/Kleshny77/dotnet-orders-and-payments.git
 cd dotnet-orders-and-payments
